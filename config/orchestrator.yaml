@@ -15,3 +15,4 @@ checkpoint_every: 1
 control_modes:
   /pr-review: assistive
   /validate-change: task
+  /oncall-triage: assistive   # reads telemetry and comments; may not deploy or merge

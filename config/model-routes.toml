@@ -17,3 +17,6 @@ model = "small"
 
 [by_path."/validate-change"]
 model = "local-70b"
+
+[by_path."/oncall-triage"]
+model = "small"

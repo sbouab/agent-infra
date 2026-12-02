@@ -17,3 +17,9 @@ grants:
       - scm:read
       - ci:read
       - ci:trigger
+
+  - path: /oncall-triage
+    operations:
+      - telemetry:query
+      - adr:search
+      - scm:comment

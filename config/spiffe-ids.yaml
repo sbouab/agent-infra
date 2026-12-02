@@ -24,6 +24,16 @@ workloads:
       - adr:search
       - ci:trigger
 
+  # Module 7. On-call triage reads telemetry and decision records and posts a
+  # summary. No ci:trigger, no scm:merge, no deploy:production.
+  - name: oncall-triage
+    path: /oncall-triage
+    ttl_seconds: 900
+    entitlements:
+      - telemetry:query
+      - adr:search
+      - scm:comment
+
 # Humans an agent can act for. An agent acting for a person gets no more than
 # that person holds, so the issued entitlement set is intersected with theirs.
 humans:

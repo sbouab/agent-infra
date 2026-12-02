@@ -49,3 +49,8 @@ sources = ["diff", "adrs", "ticket"]
 
 [paths."/validate-change"]
 sources = ["diff"]
+
+[paths."/oncall-triage"]
+# Decision records only. Live telemetry arrives through the telemetry:query
+# tool at call time, not as an assembled source.
+sources = ["adrs"]

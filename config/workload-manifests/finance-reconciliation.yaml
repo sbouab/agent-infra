@@ -9,30 +9,33 @@
 
 path: /reconcile-ledger
 domain: finance
-owner: TODO                 # the domain team that owns this workflow
+owner: finance-ops          # the domain team that owns this workflow
 
 identity:
-  ttl_seconds: TODO         # one credential per task, short-lived
+  ttl_seconds: 900          # one credential per task, short-lived
   entitlements:             # operations, not systems
-    - TODO
+    - ledger:read           # safe tier
+    - ledger:post           # dangerous tier: denied by default, see permission-tiers.yaml
 
 context:
   sources:                  # what the workload is handed
-    - TODO
-  data_class: TODO          # public | internal | confidential
+    - gl-entries
+    - bank-statements
+  data_class: confidential  # public | internal | confidential. Only local-70b is approved for this
 
 execution:
-  control_mode: TODO        # assistive | task | workflow | bounded-autonomy
-  iteration_cap: TODO
-  cost_budget_usd: TODO
+  control_mode: task        # assistive | task | workflow | bounded-autonomy
+  iteration_cap: 8
+  cost_budget_usd: 2.00
 
 evaluation:
-  definition_of_done: TODO  # what a deterministic gate would check
-  low_score_routes_to: TODO # never "fail"
+  # What a deterministic gate checks: the ledger either balances or it does not.
+  definition_of_done: the ledger balances to zero variance against the bank statement
+  low_score_routes_to: human  # never "fail"
 
 cost:
   # The single number leadership asks for. The FinOps Foundation's framework
   # meters cost per token, per inference and per API call. Cost per workflow
   # is derived; no framework hands it to you.
   metric: cost_per_workflow
-  target_usd: TODO
+  target_usd: 1.25
